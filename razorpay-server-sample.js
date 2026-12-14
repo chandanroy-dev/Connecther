@@ -4,9 +4,9 @@
   Install:
     npm install express razorpay cors dotenv
 
-  .env:
-    RAZORPAY_KEY_ID=rzp_live_T7sluxkHPu57Wi
-    RAZORPAY_KEY_SECRET=6nJJZawm0NjzvuixHkzlVpXS
+  .env (copy .env.example to .env and fill in your own values; .env is git-ignored):
+    RAZORPAY_KEY_ID=your_razorpay_key_id
+    RAZORPAY_KEY_SECRET=your_razorpay_key_secret
     PORT=3000
 
   Run:
@@ -28,6 +28,11 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
+
+if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+  console.error("Missing RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET. Copy .env.example to .env and fill them in.");
+  process.exit(1);
+}
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
